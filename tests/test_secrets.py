@@ -17,7 +17,7 @@ from pathlib import Path
 def test_no_new_secrets():
     baseline = Path(__file__).resolve().parent.parent / ".secrets.baseline"
     assert baseline.exists(), (
-        ".secrets.baseline not found. " "Generate it with: detect-secrets scan > .secrets.baseline"
+        ".secrets.baseline not found. Generate it with: detect-secrets scan > .secrets.baseline"
     )
 
     result = subprocess.run(  # pylint: disable=subprocess-run-check
