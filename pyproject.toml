@@ -2,15 +2,17 @@
 name = "slice-n-dice"
 version = "1.0.2"
 description = "AES-CBC file split-and-deliver toolkit for authorised red team operations"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 readme = "README.md"
 
 [project.optional-dependencies]
 dev = ["detect-secrets"]
 
-[tool.black]
+[tool.ruff]
 line-length = 100
-target-version = ["py39", "py310", "py311"]
+
+[tool.ruff.format]
+exclude = ["*.md"]  # Ruff also formats Python code blocks in Markdown
 
 [tool.isort]
 profile = "black"

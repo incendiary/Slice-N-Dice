@@ -47,7 +47,7 @@ Two delivery modes:
 
 ## Prerequisites
 
-- Python 3.9+ (stdlib `venv` is sufficient — no `virtualenv` install needed)
+- Python 3.10+ (stdlib `venv` is sufficient — no `virtualenv` install needed)
 - .NET 9+ SDK (for the C# encryptor)
 
 ---
