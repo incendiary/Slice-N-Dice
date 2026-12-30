@@ -8,9 +8,11 @@ readme = "README.md"
 [project.optional-dependencies]
 dev = ["detect-secrets"]
 
-[tool.black]
+[tool.ruff]
 line-length = 100
-target-version = ["py39", "py310", "py311"]
+
+[tool.ruff.format]
+exclude = ["*.md"]  # Ruff also formats Python code blocks in Markdown
 
 [tool.isort]
 profile = "black"
