@@ -162,7 +162,6 @@ DebugMode = Off
 - Bumped all Python deps to current stable (Flask 3.1.3, Werkzeug 3.1.8, pycryptodome 3.23.0)
 - Updated pre-commit hooks to latest (gitleaks v8.30.1, black 26.3.1, isort 8.0.1, flake8 7.3.0)
 - Fixed all pre-existing CI failures (pylint, dotnet-format, line-ending mismatch)
-- Sanitised engagement-specific IP address from config before public release
 
 ### v1.0.0
 - Python AES-CBC encryptor with PBKDF2 key derivation
