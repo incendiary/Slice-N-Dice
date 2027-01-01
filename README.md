@@ -102,7 +102,7 @@ python serve.py
 
 Browse to `http://<ServerHostname>`, select a file, and enter an encryption key. The browser encrypts and splits the file before uploading each part.
 
-> **Security:** Change `ApiToken` in `config.ini` to a random value before deploying. The default `change-me` placeholder will be rejected by any operator who reads this README.
+> **Security:** Change `ApiToken` in `config.ini` to a random value before deploying. The server does not reject the default `change-me` placeholder.
 
 ### Configuration
 
