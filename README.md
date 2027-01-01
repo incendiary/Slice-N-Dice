@@ -207,6 +207,8 @@ This project was prepared for public release with the assistance of [Claude Code
 
 This tool is intended for **authorised red team engagements only**. Ensure you have explicit written permission before deploying against any target environment.
 
+The software comes with no warranty. The user assumes responsibility for how it is used and for complying with applicable law.
+
 ---
 
 ## Licence
