@@ -11,12 +11,11 @@ dev = ["detect-secrets"]
 [tool.ruff]
 line-length = 100
 
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "PLE"]
+
 [tool.ruff.format]
 exclude = ["*.md"]  # Ruff also formats Python code blocks in Markdown
-
-[tool.isort]
-profile = "black"
-line_length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

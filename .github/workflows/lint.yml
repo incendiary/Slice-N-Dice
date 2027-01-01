@@ -34,18 +34,15 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           python-version: "3.10"
-      - name: Install linters
+      - name: Install Ruff
         if: ${{ !cancelled() }}
-        run: pip install ruff==0.17.3 isort==8.0.1 flake8==7.3.0
+        run: pip install ruff==0.17.3
+      - name: ruff check
+        if: ${{ !cancelled() }}
+        run: ruff check .
       - name: ruff format
         if: ${{ !cancelled() }}
         run: ruff format --check .
-      - name: isort
-        if: ${{ !cancelled() }}
-        run: isort --check-only .
-      - name: flake8
-        if: ${{ !cancelled() }}
-        run: flake8 .
 
   dotnet-format:
     name: dotnet-format
