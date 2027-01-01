@@ -206,3 +206,9 @@ This project was prepared for public release with the assistance of [Claude Code
 ## Security Notice
 
 This tool is intended for **authorised red team engagements only**. Ensure you have explicit written permission before deploying against any target environment.
+
+---
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free for noncommercial use.
