@@ -102,7 +102,7 @@ python serve.py
 
 Browse to `http://<ServerHostname>`, select a file, and enter an encryption key. The browser encrypts and splits the file before uploading each part.
 
-> **Security:** Change `ApiToken` in `config.ini` to a random value before deploying. The default `change-me` placeholder will be rejected by any operator who reads this README.
+> **Security:** Change `ApiToken` in `config.ini` to a random value before deploying. The server does not reject the default `change-me` placeholder.
 
 ### Configuration
 
@@ -143,6 +143,12 @@ DebugMode = Off
 
 ## Version History
 
+### v1.1.1
+- Checks run on pull requests and weekly
+- Ruff (`check` and `format`) replaces flake8, isort and pylint
+- Added the PolyForm Noncommercial 1.0.0 licence
+- README corrections: security notice and default API token
+
 ### v1.0.4
 - README accuracy pass: correct prerequisites, `python -m venv .venv` setup, per-mode config examples, C# encryptor usage, ApiToken security callout
 
@@ -162,7 +168,6 @@ DebugMode = Off
 - Bumped all Python deps to current stable (Flask 3.1.3, Werkzeug 3.1.8, pycryptodome 3.23.0)
 - Updated pre-commit hooks to latest (gitleaks v8.30.1, black 26.3.1, isort 8.0.1, flake8 7.3.0)
 - Fixed all pre-existing CI failures (pylint, dotnet-format, line-ending mismatch)
-- Sanitised engagement-specific IP address from config before public release
 
 ### v1.0.0
 - Python AES-CBC encryptor with PBKDF2 key derivation
@@ -206,3 +211,11 @@ This project was prepared for public release with the assistance of [Claude Code
 ## Security Notice
 
 This tool is intended for **authorised red team engagements only**. Ensure you have explicit written permission before deploying against any target environment.
+
+The software comes with no warranty. The user assumes responsibility for how it is used and for complying with applicable law.
+
+---
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free for noncommercial use.
