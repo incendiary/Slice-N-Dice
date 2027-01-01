@@ -1,29 +1,57 @@
-name: Lint
+name: CI
 
-on: [push, pull_request]
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
 
 jobs:
-  python-lint:
+  # One job for the short checks, as every job is billed as at least a minute.
+  # Each later step runs even if an earlier one fails.
+  checks:
+    name: Checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks-action lists the PR's commits
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: 8.30.1
+
+      - name: TruffleHog scan
+        if: ${{ !cancelled() }}
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # v3.101.0
+        with:
+          version: 3.101.0
+          extra_args: --only-verified
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: ${{ !cancelled() }}
         with:
           python-version: "3.10"
-      - name: Install linters
-        run: pip install ruff==0.17.3 isort==8.0.1 flake8==7.3.0
+      - name: Install Ruff
+        if: ${{ !cancelled() }}
+        run: pip install ruff==0.17.3
+      - name: ruff check
+        if: ${{ !cancelled() }}
+        run: ruff check .
       - name: ruff format
+        if: ${{ !cancelled() }}
         run: ruff format --check .
-      - name: isort
-        run: isort --check-only .
-      - name: flake8
-        run: flake8 .
 
   dotnet-format:
+    name: dotnet-format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: "9.0.x"
       - name: Restore packages

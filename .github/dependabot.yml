@@ -1,13 +1,25 @@
 version: 2
+
+# Grouped into one pull request a month. Majors are left out.
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: "monthly"
+
 updates:
   - package-ecosystem: "pip"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
+    ignore:
+      # Major versions are updated by hand, so that one cannot block the rest.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
