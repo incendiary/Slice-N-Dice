@@ -8,6 +8,7 @@ on:
 
 jobs:
   pytest:
+    name: pytest (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
