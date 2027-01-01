@@ -143,6 +143,12 @@ DebugMode = Off
 
 ## Version History
 
+### v1.1.1
+- Checks run on pull requests and weekly
+- Ruff (`check` and `format`) replaces flake8, isort and pylint
+- Added the PolyForm Noncommercial 1.0.0 licence
+- README corrections: security notice and default API token
+
 ### v1.0.4
 - README accuracy pass: correct prerequisites, `python -m venv .venv` setup, per-mode config examples, C# encryptor usage, ApiToken security callout
 
