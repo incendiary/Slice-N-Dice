@@ -1,7 +1,6 @@
 # Slice-N-Dice
 
 [![Tests](https://github.com/incendiary/Slice-N-Dice/actions/workflows/test.yml/badge.svg)](https://github.com/incendiary/Slice-N-Dice/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/incendiary/Slice-N-Dice/graph/badge.svg)](https://codecov.io/gh/incendiary/Slice-N-Dice)
 
 A toolkit for secure file encryption, splitting, and covert transfer — designed for red team operations. By fragmenting encrypted data streams across multiple HTTP transactions, it increases the complexity of detection and reassembly for blue teams.
 
